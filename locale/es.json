@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Fijar automáticamente las sesiones nuevas",
-    "description": "Coloca las sesiones recién iniciadas al principio de la lista de sesiones fijadas en la barra lateral. Puedes desfijar una sesión manualmente. Al volver a abrirla no se fijará de nuevo."
+    "description": "Fija las sesiones recién iniciadas en la barra lateral. Puedes desfijar una sesión manualmente. Al volver a abrirla no se fijará de nuevo."
   }
 }

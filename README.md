@@ -2,7 +2,8 @@
 
 [简体中文](README.zh.md)
 
-New sessions appear at the top of the sidebar's pinned list.
+New sessions are automatically pinned in the sidebar.
+The pin icon and unpin action appear after the first message.
 Reopening a session does not pin it again, so you can unpin it as usual.
 Forks and subagent sessions are skipped.
 Disabling the plugin keeps existing pins.

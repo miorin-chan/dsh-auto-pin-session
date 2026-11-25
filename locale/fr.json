@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Épingler automatiquement les nouvelles sessions",
-    "description": "Place les nouvelles sessions en tête de la liste des sessions épinglées dans la barre latérale. Vous pouvez désépingler une session manuellement. La rouvrir ne l’épingle pas de nouveau."
+    "description": "Épingle les nouvelles sessions dans la barre latérale. Vous pouvez désépingler une session manuellement. La rouvrir ne l’épingle pas de nouveau."
   }
 }
