@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Fixar novas sessões automaticamente",
+    "title": "Fixado desde o início",
     "description": "Fixa as sessões recém-iniciadas na barra lateral. Você pode desafixar uma sessão manualmente. Ao reabri-la, ela não será fixada novamente."
   }
 }

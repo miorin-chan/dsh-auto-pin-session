@@ -1,4 +1,4 @@
-# Auto-pin new sessions
+# Pinned from the start
 
 [简体中文](README.zh.md)
 
@@ -8,7 +8,7 @@ Reopening a session does not pin it again, so you can unpin it as usual.
 Forks and subagent sessions are skipped.
 Disabling the plugin keeps existing pins.
 
-Enable **Auto-pin new sessions** in **Session Modular Improvement Plan**.
+Enable **Pinned from the start** in **Session Modular Improvement Plan**.
 For standalone use, run `pnpm install` in this checkout and select it in **Plugins → Add plugin**.
 Do not install both copies.
 
