@@ -1,7 +1,6 @@
 {
   "name": "@miorin/dsh-auto-pin-session",
   "version": "0.1.0",
-  "private": true,
   "license": "MIT",
   "description": "Pins a new session in the sidebar when you send its first message.",
   "type": "module",
@@ -52,5 +51,17 @@
     "@types/node": "22.20.5",
     "esbuild": "0.28.2",
     "typescript": "5.7.3"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/miorin-chan/dsh-auto-pin-session.git"
+  },
+  "homepage": "https://github.com/miorin-chan/dsh-auto-pin-session#readme",
+  "bugs": {
+    "url": "https://github.com/miorin-chan/dsh-auto-pin-session/issues"
   }
 }
