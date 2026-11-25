@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Neue Sitzungen automatisch anheften",
+    "description": "Setzt neu gestartete Sitzungen an den Anfang der angehefteten Liste in der Seitenleiste. Sie können eine Sitzung manuell lösen. Beim erneuten Öffnen wird sie nicht wieder angeheftet."
+  }
+}
