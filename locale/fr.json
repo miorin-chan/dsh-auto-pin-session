@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Épinglé d’entrée",
-    "description": "Épingle les nouvelles sessions dans la barre latérale. Vous pouvez désépingler une session manuellement. La rouvrir ne l’épingle pas de nouveau."
+    "description": "Épingle une nouvelle session dans la barre latérale lorsque vous envoyez le premier message."
   }
 }

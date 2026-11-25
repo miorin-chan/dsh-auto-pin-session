@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
-  "description": "Pins newly started sessions in the sidebar.",
+  "description": "Pins a new session in the sidebar when you send its first message.",
   "type": "module",
   "keywords": [
     "deepseek-harness",

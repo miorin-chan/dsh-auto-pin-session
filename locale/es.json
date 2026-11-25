@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Fijado de entrada",
-    "description": "Fija las sesiones recién iniciadas en la barra lateral. Puedes desfijar una sesión manualmente. Al volver a abrirla no se fijará de nuevo."
+    "description": "Fija una sesión nueva en la barra lateral al enviar el primer mensaje."
   }
 }

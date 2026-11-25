@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Gleich angeheftet",
-    "description": "Heftet neu gestartete Sitzungen in der Seitenleiste an. Sie können eine Sitzung manuell lösen. Beim erneuten Öffnen wird sie nicht wieder angeheftet."
+    "description": "Heftet eine neue Sitzung in der Seitenleiste an, sobald Sie die erste Nachricht senden."
   }
 }
