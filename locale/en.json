@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Pinned from the start",
+    "title": "Autopin",
     "description": "Pins newly started sessions in the sidebar. You can unpin a session as usual. Reopening it will not pin it again."
   }
 }
