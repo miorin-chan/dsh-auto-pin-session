@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Autopin",
-    "description": "Pins a new session in the sidebar when you send its first message."
+    "description": "Pins a new session in the sidebar when you send its first message.",
+    "detail": "docs/DETAIL.md"
   }
 }
