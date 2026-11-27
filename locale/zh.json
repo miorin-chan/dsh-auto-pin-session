@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "入木三分",
-    "description": "发出首条消息时，自动将新会话加入侧栏置顶区。"
+    "description": "发出首条消息时，自动将新会话加入侧栏置顶区。",
+    "detail": "docs/DETAIL.zh.md"
   }
 }

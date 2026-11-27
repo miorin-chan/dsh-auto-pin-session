@@ -13,3 +13,11 @@
 需要提供工作区注册服务的 DeepSeek Harness，已核对 `0.2.2-rc.5` 的接口。
 
 [项目文档](docs/README.md)
+
+## 界面截图
+
+发出首条消息后，新会话在侧栏显示置顶标记。
+
+| | 浅色 | 深色 |
+| --- | --- | --- |
+| 自动置顶的会话 | ![发出首条消息后在侧栏自动置顶的新会话（浅色主题）](docs/assets/screenshots/main-light.png) | ![发出首条消息后在侧栏自动置顶的新会话（深色主题）](docs/assets/screenshots/main-dark.png) |

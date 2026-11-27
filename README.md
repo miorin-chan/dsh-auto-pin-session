@@ -14,3 +14,12 @@ Do not install both copies.
 Requires DeepSeek Harness with the workspace registry (verified API version `0.2.2-rc.5`).
 
 [Project documentation](docs/README.md)
+
+## Screenshots
+
+After the first message is sent, the new session has a pin in the sidebar.
+The screenshots show the Chinese interface.
+
+| | Light | Dark |
+| --- | --- | --- |
+| Pinned session | ![Sidebar pin on a new session after its first message (light theme)](docs/assets/screenshots/main-light.png) | ![Sidebar pin on a new session after its first message (dark theme)](docs/assets/screenshots/main-dark.png) |
