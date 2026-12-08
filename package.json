@@ -1,6 +1,6 @@
 {
   "name": "@miorin/dsh-auto-pin-session",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "description": "Pins a new session in the sidebar when you send its first message.",
   "type": "module",
