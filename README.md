@@ -20,6 +20,8 @@ Requires DeepSeek Harness with the workspace registry (verified API version `0.2
 After the first message is sent, the new session has a pin in the sidebar.
 The screenshots show the Chinese interface.
 
-| | Light | Dark |
-| --- | --- | --- |
-| Pinned session | ![Sidebar pin on a new session after its first message (light theme)](docs/assets/screenshots/main-light.png) | ![Sidebar pin on a new session after its first message (dark theme)](docs/assets/screenshots/main-dark.png) |
+**Pinned session**
+
+<picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/main-dark.png"> <img width="221"
+alt="Sidebar pin on a new session after its first message" src="docs/assets/screenshots/main-light.png"> </picture>
+

@@ -18,6 +18,8 @@
 
 发出首条消息后，新会话在侧栏显示置顶标记。
 
-| | 浅色 | 深色 |
-| --- | --- | --- |
-| 自动置顶的会话 | ![发出首条消息后在侧栏自动置顶的新会话（浅色主题）](docs/assets/screenshots/main-light.png) | ![发出首条消息后在侧栏自动置顶的新会话（深色主题）](docs/assets/screenshots/main-dark.png) |
+**自动置顶的会话**
+
+<picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/main-dark.png"> <img
+width="221" alt="发出首条消息后在侧栏自动置顶的新会话" src="docs/assets/screenshots/main-light.png"> </picture>
+
