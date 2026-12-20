@@ -21,5 +21,5 @@
 **自动置顶的会话**
 
 <picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/main-dark.png"> <img
-width="272" alt="发出首条消息后在侧栏自动置顶的新会话" src="docs/assets/screenshots/main-light.png"> </picture>
+width="221" alt="发出首条消息后在侧栏自动置顶的新会话" src="docs/assets/screenshots/main-light.png"> </picture>
 

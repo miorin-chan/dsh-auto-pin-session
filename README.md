@@ -22,6 +22,6 @@ The screenshots show the Chinese interface.
 
 **Pinned session**
 
-<picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/main-dark.png"> <img width="272"
+<picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/main-dark.png"> <img width="221"
 alt="Sidebar pin on a new session after its first message" src="docs/assets/screenshots/main-light.png"> </picture>
 
