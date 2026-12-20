@@ -13,6 +13,11 @@ interface TurnBoundary {
   lastTurn: number
 }
 
+interface FakeSessionEvent {
+  type: string
+  data?: Record<string, unknown>
+}
+
 interface FakeSession {
   id: string
   header: {
@@ -53,20 +58,23 @@ function makeMessage(id: string, kind: string | undefined = 'user'): FakeMessage
   }
 }
 
-function makeAgent(id = 'new-session', options: AgentInitOptions = {}): FakeAgent {
-  const {
-    header = {},
-    turnBoundary = { openTurnStartSeq: null, lastTurn: 0 },
-    nextTurn = [],
-    nextStep = [],
-  } = options
+function makeSession(
+  id = 'native-session',
+  options: Pick<AgentInitOptions, 'header' | 'turnBoundary'> = {},
+): FakeSession {
+  const { header = {}, turnBoundary = { openTurnStartSeq: null, lastTurn: 0 } } = options
   return {
     id,
-    session: {
-      id,
-      header: { isSeeded: false, ...header },
-      turnBoundary: { ...turnBoundary },
-    },
+    header: { isSeeded: false, ...header },
+    turnBoundary: { ...turnBoundary },
+  }
+}
+
+function makeAgent(id = 'new-session', options: AgentInitOptions = {}): FakeAgent {
+  const { header = {}, turnBoundary = { openTurnStartSeq: null, lastTurn: 0 }, nextTurn = [], nextStep = [] } = options
+  return {
+    id,
+    session: makeSession(id, { header, turnBoundary }),
     inbox: {
       nextTurn: [...nextTurn],
       nextStep: [...nextStep],
@@ -83,28 +91,53 @@ function created(source = 'startup', options: CreatedOptions = {}) {
   }
 }
 
-function setup(pin: (id: string) => Promise<void>, existingAgents: readonly FakeAgent[] = []) {
+function setup(
+  pin: (id: string) => Promise<void>,
+  existingAgents: readonly FakeAgent[] = [],
+  existingSessions: readonly FakeSession[] = existingAgents.map(agent => agent.session),
+) {
   const warnings: unknown[][] = []
-  const listeners = new Map<string, (payload: unknown) => void>()
+  const listeners = new Map<string, { callback: (...args: unknown[]) => unknown; options?: { global?: boolean } }>()
+  const agentById = new Map<string, FakeAgent>(existingAgents.map(agent => [agent.id, agent]))
   let msgSeq = 0
   const ctx = {
-    on(event: string, callback: (payload: unknown) => void) {
+    on(event: string, callback: (...args: unknown[]) => unknown, options?: { global?: boolean }) {
       assert.ok(!listeners.has(event))
-      listeners.set(event, callback)
+      listeners.set(event, { callback, options })
       return () => { listeners.delete(event) }
     },
     agents: {
       list: () => [...existingAgents],
+      get: (id: string) => agentById.get(id),
       turnBoundaryOf: (session: FakeSession) => session.turnBoundary,
+    },
+    sessions: {
+      list: () => [...existingSessions],
     },
     workspaceRegistry: { pinSession: pin },
     logger: { warn: (...args: unknown[]) => warnings.push(args) },
   }
   apply(ctx)
-  assert.deepEqual([...listeners.keys()].sort(), ['agent/created', 'agent/disposed', 'agent/inbox/inserted'])
+  assert.deepEqual([...listeners.keys()].sort(), [
+    'agent/created',
+    'agent/disposed',
+    'agent/inbox/inserted',
+    'session/created',
+    'session/disposed',
+    'session/event',
+  ])
+  for (const event of ['session/created', 'session/disposed', 'session/event']) {
+    assert.deepEqual(listeners.get(event)?.options, { global: true })
+  }
   return {
-    start: (payload: ReturnType<typeof created>) => listeners.get('agent/created')!(payload),
-    dispose: (agent: FakeAgent) => listeners.get('agent/disposed')!({ agent }),
+    start: (payload: ReturnType<typeof created>) => {
+      agentById.set(payload.agent.id, payload.agent)
+      return listeners.get('agent/created')!.callback(payload)
+    },
+    dispose: (agent: FakeAgent) => {
+      agentById.delete(agent.id)
+      return listeners.get('agent/disposed')!.callback({ agent })
+    },
     insert: (
       agent: FakeAgent,
       kind: string | undefined = 'user',
@@ -113,17 +146,21 @@ function setup(pin: (id: string) => Promise<void>, existingAgents: readonly Fake
       const message = makeMessage(`msg-${++msgSeq}`, kind)
       if (target === 'next-turn') agent.inbox.nextTurn.push(message)
       else agent.inbox.nextStep.push(message)
-      return listeners.get('agent/inbox/inserted')!({ agent, message })
+      return listeners.get('agent/inbox/inserted')!.callback({ agent, message })
     },
     startTurn: (agent: FakeAgent, { open = false, lastTurn = 1 } = {}) => {
       agent.session.turnBoundary = { openTurnStartSeq: open ? 0 : null, lastTurn }
     },
+    createSession: (session: FakeSession) => listeners.get('session/created')!.callback(session),
+    disposeSession: (session: FakeSession) => listeners.get('session/disposed')!.callback(session),
+    emitSessionEvent: (session: FakeSession, event: FakeSessionEvent) =>
+      listeners.get('session/event')!.callback(session, event),
     warnings,
   }
 }
 
 test('pins only when each new top-level session receives its first user send', async () => {
-  assert.deepEqual(inject, ['agents', 'workspaceRegistry'])
+  assert.deepEqual(inject, ['agents', 'sessions', 'workspaceRegistry'])
   const calls: string[] = []
   const pin = Promise.withResolvers<void>()
   const { start, insert, warnings } = setup(id => {
@@ -304,4 +341,90 @@ test('logs a pin failure without interrupting or retrying a send', async () => {
   insert(fresh.agent)
   assert.equal(attempts, 1)
   assert.deepEqual(warnings, [['dsh-auto-pin-session: could not pin %s: %s', 'new-session', failure]])
+})
+
+test('pins agent-less native sessions once on their first human Turn-1 message', () => {
+  const calls: string[] = []
+  const preExistingBlank = makeSession('live-acp-blank')
+  const { createSession, emitSessionEvent, warnings } = setup(
+    async id => { calls.push(id) },
+    [],
+    [preExistingBlank],
+  )
+
+  const acpSession = makeSession('acp-new')
+  createSession(acpSession)
+  emitSessionEvent(acpSession, { type: 'turn/start', data: { turn: 1 } })
+  emitSessionEvent(acpSession, { type: 'system/message', data: {} })
+  assert.deepEqual(calls, [])
+
+  emitSessionEvent(acpSession, { type: 'user/message', data: { source: { kind: 'user', acpProfile: 'codex' } } })
+  emitSessionEvent(acpSession, { type: 'user/message', data: { source: { kind: 'user', acpProfile: 'codex' } } })
+  assert.deepEqual(calls, ['acp-new'])
+
+  // Already-live unowned blank session present on apply also pins once on Turn-1 user message.
+  emitSessionEvent(preExistingBlank, { type: 'turn/start', data: { turn: 1 } })
+  emitSessionEvent(preExistingBlank, { type: 'user/message', data: { source: { kind: 'user' } } })
+  emitSessionEvent(preExistingBlank, { type: 'user/message', data: { source: { kind: 'user' } } })
+  assert.deepEqual(calls, ['acp-new', 'live-acp-blank'])
+  assert.deepEqual(warnings, [])
+})
+
+test('excludes side, subagent, forked, seeded, non-blank, autonomous-wake, disposed, and agent-claimed sessions', () => {
+  const calls: string[] = []
+  const { start, createSession, disposeSession, emitSessionEvent, warnings } = setup(async id => { calls.push(id) })
+
+  for (const session of [
+    makeSession('side-session', { header: { origin: 'side' } }),
+    makeSession('subagent-session', { header: { origin: 'subagent' } }),
+    makeSession('forked-session', { header: { parentSession: 'parent' } }),
+    makeSession('seeded-session', { header: { isSeeded: true } }),
+    makeSession('non-blank-session', { turnBoundary: { openTurnStartSeq: null, lastTurn: 1 } }),
+  ]) {
+    createSession(session)
+    emitSessionEvent(session, { type: 'user/message', data: { source: { kind: 'user' } } })
+  }
+
+  // Autonomous wake on turn 1 revokes eligibility before a later human message.
+  const acpWake = makeSession('acp-wake')
+  createSession(acpWake)
+  emitSessionEvent(acpWake, { type: 'turn/start', data: { turn: 1 } })
+  emitSessionEvent(acpWake, { type: 'user/message', data: { source: { kind: 'user', acpWake: { source: 'watcher', summary: 'wake' } } } })
+  emitSessionEvent(acpWake, { type: 'user/message', data: { source: { kind: 'user' } } })
+
+  const scheduled = makeSession('scheduled-native')
+  createSession(scheduled)
+  emitSessionEvent(scheduled, { type: 'user/message', data: { source: { kind: 'schedule' } } })
+  emitSessionEvent(scheduled, { type: 'user/message', data: { source: { kind: 'user' } } })
+
+  // Assistant output, turn/end, or turn > 1 before a user message revokes eligibility.
+  const assistantFirst = makeSession('assistant-first')
+  createSession(assistantFirst)
+  emitSessionEvent(assistantFirst, { type: 'assistant/message', data: {} })
+  emitSessionEvent(assistantFirst, { type: 'user/message', data: { source: { kind: 'user' } } })
+
+  const endedFirst = makeSession('ended-first')
+  createSession(endedFirst)
+  emitSessionEvent(endedFirst, { type: 'turn/end', data: { turn: 1 } })
+  emitSessionEvent(endedFirst, { type: 'user/message', data: { source: { kind: 'user' } } })
+
+  const laterTurn = makeSession('later-turn')
+  createSession(laterTurn)
+  emitSessionEvent(laterTurn, { type: 'turn/start', data: { turn: 2 } })
+  emitSessionEvent(laterTurn, { type: 'user/message', data: { source: { kind: 'user' } } })
+
+  // Disposed before first send never pins.
+  const disposed = makeSession('disposed-native')
+  createSession(disposed)
+  disposeSession(disposed)
+  emitSessionEvent(disposed, { type: 'user/message', data: { source: { kind: 'user' } } })
+
+  // Once claimed by an Agent (even with source: 'clear'), Agent rules govern it.
+  const claimed = created('clear', { id: 'claimed-by-clear' })
+  createSession(claimed.agent.session)
+  start(claimed)
+  emitSessionEvent(claimed.agent.session, { type: 'user/message', data: { source: { kind: 'user' } } })
+
+  assert.deepEqual(calls, [])
+  assert.deepEqual(warnings, [])
 })
