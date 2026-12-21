@@ -19,6 +19,7 @@
   "files": [
     "index.js",
     "cordis.patch.yml",
+    "atlas/settings.json",
     "locale/*.json",
     "icon.svg",
     "README.md",
