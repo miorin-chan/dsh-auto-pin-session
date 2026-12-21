@@ -11,7 +11,7 @@ Enable **Autopin** in **Session Modular Improvement Plan**.
 For standalone use, run `pnpm install` in this checkout and select it in **Plugins → Add plugin**.
 Do not install both copies.
 
-Requires DeepSeek Harness with the workspace registry (verified API version `0.2.2-rc.5`).
+Requires DeepSeek Harness with the workspace registry.
 
 [Project documentation](docs/README.md)
 

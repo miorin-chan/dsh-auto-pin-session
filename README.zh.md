@@ -10,7 +10,7 @@
 如需单独安装，在本目录运行 `pnpm install` 后，从 **插件 → 添加插件** 选择本目录。
 独立版和聚合版无需同时安装。
 
-需要提供工作区注册服务的 DeepSeek Harness，已核对 `0.2.2-rc.5` 的接口。
+需要提供工作区注册服务的 DeepSeek Harness。
 
 [项目文档](docs/README.md)
 
