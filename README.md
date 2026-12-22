@@ -7,9 +7,7 @@ Empty sessions stay unpinned. If you unpin a session, sending more messages or r
 Forks and subagent sessions are skipped.
 Disabling the plugin keeps existing pins.
 
-Enable **Autopin** in **Session Modular Improvement Plan**.
-For standalone use, run `pnpm install` in this checkout and select it in **Plugins → Add plugin**.
-Do not install both copies.
+Run `pnpm install` in this checkout, select it in **Plugins → Add plugin**, and enable **Autopin**.
 
 Requires DeepSeek Harness with the workspace registry.
 
