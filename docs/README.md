@@ -31,4 +31,4 @@ Agent 或 `Session` 退出时清除尚未使用的资格；置顶写入不阻塞
 定时任务运行后人工追问不置顶、子代理不置顶，以及停用插件后既有置顶保留且新会话不再置顶。
 该测试未驱动浏览器 UI 图钉交互；升级 DSH 后，还应在一次性 Web profile 中核对重开会话和 Atlas 内的独立开关。
 
-[英文用法](../README.md) · [中文用法](../README.zh.md) · [开发约定](../AGENTS.local.md)
+[英文用法](../README.md) · [中文用法](../README.zh.md) · [开发约定](../AGENTS.md)
