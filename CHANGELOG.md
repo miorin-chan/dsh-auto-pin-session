@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6 — 2026-12-28
+
+- Explain in Atlas that sending the first message pins a new session above the others until you unpin it.
+
 ## 0.1.5 — 2026-12-26
 
 - Support the DSH 0.4.0 release line.
