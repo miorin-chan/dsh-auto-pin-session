@@ -1,6 +1,18 @@
 {
   "version": 1,
   "owner": "@miorin/dsh-auto-pin-session",
+  "flags": {
+    "significantWorkflowChange": {
+      "en": "Sending the first message pins a new session automatically. Pins remain after you disable the plugin. You can unpin sessions in the sidebar.",
+      "zh": "发出首条消息后，新会话会自动置顶。停用插件后已有置顶仍保留，可在侧栏手动取消。",
+      "ja": "最初のメッセージを送ると、新しいセッションが自動でピン留めされます。プラグインを無効にしてもピンは残ります。サイドバーで解除できます。",
+      "de": "Mit der ersten Nachricht wird die neue Sitzung automatisch angeheftet. Auch wenn Sie das Plugin deaktivieren, bleibt sie angeheftet. Sie können die Anheftung in der Seitenleiste lösen.",
+      "es": "Al enviar el primer mensaje, la sesión nueva se fija automáticamente. Las sesiones siguen fijadas al desactivar el complemento. Puede desfijarlas en la barra lateral.",
+      "fr": "Le premier message épingle automatiquement la nouvelle session. Les sessions restent épinglées après la désactivation du plugin. Vous pouvez les désépingler dans le volet latéral.",
+      "pt": "Ao enviar a primeira mensagem, a nova sessão é fixada automaticamente. As sessões continuam fixadas depois que você desativa o plug-in. Você pode desafixá-las na barra lateral.",
+      "ru": "После отправки первого сообщения новый сеанс автоматически закрепляется. Закрепления сохраняются после отключения плагина. Снять их можно на боковой панели."
+    }
+  },
   "items": [
     {
       "id": "enabled",
