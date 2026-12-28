@@ -2,7 +2,7 @@
   "version": 1,
   "owner": "@miorin/dsh-auto-pin-session",
   "flags": {
-    "significantWorkflowChange": {
+    "workflowImpact": {
       "en": "Sending the first message pins a new session automatically. Pins remain after you disable the plugin. You can unpin sessions in the sidebar.",
       "zh": "发出首条消息后，新会话会自动置顶。停用插件后已有置顶仍保留，可在侧栏手动取消。",
       "ja": "最初のメッセージを送ると、新しいセッションが自動でピン留めされます。プラグインを無効にしてもピンは残ります。サイドバーで解除できます。",
