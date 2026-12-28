@@ -3,14 +3,14 @@
   "owner": "@miorin/dsh-auto-pin-session",
   "flags": {
     "workflowImpact": {
-      "en": "A new session is pinned automatically when you send its first message. Disabling the plugin does not unpin existing sessions.",
-      "zh": "新会话发出首条消息后会自动置顶。停用插件不会取消已有置顶。",
-      "ja": "新しいセッションは、最初のメッセージを送ると自動でピン留めされます。プラグインを無効にしても、既存のピン留めは解除されません。",
-      "de": "Eine neue Sitzung wird mit der ersten Nachricht automatisch angeheftet. Wenn Sie das Plugin deaktivieren, bleiben bereits angeheftete Sitzungen angeheftet.",
-      "es": "Las sesiones nuevas se fijan automáticamente al enviar el primer mensaje. Al desactivar el complemento, las sesiones ya fijadas siguen fijadas.",
-      "fr": "Une nouvelle session est épinglée automatiquement à l’envoi du premier message. Désactiver le plugin ne désépingle pas les sessions déjà épinglées.",
-      "pt": "Uma nova sessão é fixada automaticamente quando você envia a primeira mensagem. Desativar o plug-in não desafixa as sessões já fixadas.",
-      "ru": "Новый сеанс автоматически закрепляется после отправки первого сообщения. Отключение плагина не открепляет уже закреплённые сеансы."
+      "en": "Every new session is pinned when you send its first message and stays above your other sessions. Unpin the ones you don’t want there yourself.",
+      "zh": "新会话发出首条消息后会自动置顶，一直排在其他会话前面。不想置顶的会话要手动取消。",
+      "ja": "新しいセッションは、最初のメッセージを送ると自動でピン留めされ、ほかのセッションより上に表示され続けます。不要なピン留めは手動で外します。",
+      "de": "Jede neue Sitzung wird mit der ersten Nachricht automatisch angeheftet und bleibt über den anderen Sitzungen stehen. Nicht gewünschte lösen Sie von Hand.",
+      "es": "Cada sesión nueva se fija automáticamente al enviar el primer mensaje y permanece por encima de las demás. Las que no quiera ahí debe desfijarlas a mano.",
+      "fr": "Chaque nouvelle session est épinglée automatiquement à l’envoi du premier message et reste au-dessus des autres. Désépinglez vous-même celles que vous ne voulez pas y garder.",
+      "pt": "Cada nova sessão é fixada automaticamente quando você envia a primeira mensagem e fica acima das demais. Desafixe manualmente as que não quiser manter ali.",
+      "ru": "Каждый новый сеанс автоматически закрепляется после отправки первого сообщения и остаётся выше остальных. Ненужные закрепления снимайте вручную."
     }
   },
   "items": [
