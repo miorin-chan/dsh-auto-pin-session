@@ -2,11 +2,12 @@ import type { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@deepseek-ai/dsh-agent'
 import type {} from '@deepseek-ai/dsh-workspace'
 
-export const inject = ['agents', 'sessions', 'workspaceRegistry']
+export const inject = ['agents', 'sessions', 'workspaceRegistry'] satisfies (keyof Context)[]
+type PluginContext = Pick<Context, (typeof inject)[number] | 'on' | 'logger'>
 
 type Session = Agent['session']
 
-function isBlankSession(ctx: Context, session: Session): boolean {
+function isBlankSession(ctx: PluginContext, session: Session): boolean {
   const boundary = ctx.agents.turnBoundaryOf(session)
   return boundary.openTurnStartSeq === null && boundary.lastTurn === 0
 }
@@ -17,7 +18,7 @@ function isUserInitiatedSource(source: unknown): boolean {
   return (record.kind === 'user' || record.kind === 'goal') && record.acpWake === undefined
 }
 
-function isEligibleSession(ctx: Context, session: Session): boolean {
+function isEligibleSession(ctx: PluginContext, session: Session): boolean {
   const { header } = session
   if (
     header.origin === 'subagent'
@@ -30,19 +31,19 @@ function isEligibleSession(ctx: Context, session: Session): boolean {
   return isBlankSession(ctx, session)
 }
 
-function isEligibleBlankAgent(ctx: Context, agent: Agent): boolean {
+function isEligibleBlankAgent(ctx: PluginContext, agent: Agent): boolean {
   if (!isEligibleSession(ctx, agent.session)) return false
   return agent.inbox.nextTurn.length === 0
     && !agent.inbox.nextStep.some(item => isUserInitiatedSource(item.source))
 }
 
-function pin(ctx: Context, sessionId: Session['id']): void {
+function pin(ctx: PluginContext, sessionId: Session['id']): void {
   void ctx.workspaceRegistry.pinSession(sessionId).catch(error => {
     ctx.logger.warn('dsh-auto-pin-session: could not pin %s: %s', sessionId, error)
   })
 }
 
-export function apply(ctx: Context): void {
+export function apply(ctx: PluginContext): void {
   const awaitingAgentSend = new WeakSet<Agent>()
   const awaitingSessionSend = new WeakSet<Session>()
   const ownedSessions = new WeakSet<Session>()
