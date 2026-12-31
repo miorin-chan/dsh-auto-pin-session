@@ -17,6 +17,9 @@ importers:
       '@deepseek-ai/dsh-workspace':
         specifier: 0.4.1-alpha.1
         version: 0.4.1-alpha.1(84dbbeca4411d8f319deebcab0f09ca5)
+      '@miorin/dsh-plugin-shots':
+        specifier: 0.1.6
+        version: 0.1.6
       '@types/node':
         specifier: 22.20.5
         version: 22.20.5
@@ -319,6 +322,15 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@miorin/dsh-plugin-shots@0.1.6':
+    resolution: {integrity: sha512-vGMN+HLAr0m13sBgyQK6YA68Oe+/mvWte2zKoCdITmY5Pia6FKiGSw5PiquGznmmjoF1RdeERL6WxrhnUXZNDw==}
+    engines: {node: ^22.18.0 || >=24.11.0}
+    hasBin: true
+
+  '@miorin/vitrine-shots@0.1.0':
+    resolution: {integrity: sha512-DRm2NtggxWmy9OhUyF30p4dKk1dnL8W9BiEaCQP6Eye+JOZBESWrNQmeLJIAdIZJdxC1cAucgbZ7xJSBZ5A2Xw==}
+    engines: {node: ^22.18.0 || >=24.11.0}
+
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
@@ -564,6 +576,12 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
+
+  '@miorin/dsh-plugin-shots@0.1.6':
+    dependencies:
+      '@miorin/vitrine-shots': 0.1.0
+
+  '@miorin/vitrine-shots@0.1.0': {}
 
   '@standard-schema/spec@1.1.0': {}
 
